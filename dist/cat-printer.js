@@ -54,7 +54,7 @@ class A {
     const i = t.data, s = t.width, o = t.height;
     for (let r = 0; r < o; r++)
       for (let h = 0; h < s; h++) {
-        const n = (r * s + h) * 4, c = i[n], l = i[n + 1], g = i[n + 2], u = (c + l + g) / 3, E = (this.thresholdMap[r % 2][h % 2] + 1) * (255 / 5), f = u < E ? 0 : 255;
+        const n = (r * s + h) * 4, c = i[n], d = i[n + 1], g = i[n + 2], u = (c + d + g) / 3, E = (this.thresholdMap[r % 2][h % 2] + 1) * (255 / 5), f = u < E ? 0 : 255;
         i[n] = i[n + 1] = i[n + 2] = f;
       }
     return t;
@@ -71,16 +71,16 @@ class x {
     const i = t.data, s = t.width, o = t.height;
     for (let r = 0; r < o; r++)
       for (let h = 0; h < s; h++) {
-        const n = (r * s + h) * 4, c = i[n], l = i[n + 1], g = i[n + 2], E = (c + l + g) / 3 < 128 ? 0 : 255, f = E, w = E, v = E;
+        const n = (r * s + h) * 4, c = i[n], d = i[n + 1], g = i[n + 2], E = (c + d + g) / 3 < 128 ? 0 : 255, f = E, w = E, v = E;
         i[n] = f, i[n + 1] = w, i[n + 2] = v;
-        const S = c - f, d = l - w, p = g - v;
+        const S = c - f, l = d - w, p = g - v;
         this.distributeError(
           i,
           s,
           h + 1,
           r,
           S * 7 / 16,
-          d * 7 / 16,
+          l * 7 / 16,
           p * 7 / 16
         ), this.distributeError(
           i,
@@ -88,7 +88,7 @@ class x {
           h - 1,
           r + 1,
           S * 3 / 16,
-          d * 3 / 16,
+          l * 3 / 16,
           p * 3 / 16
         ), this.distributeError(
           i,
@@ -96,7 +96,7 @@ class x {
           h,
           r + 1,
           S * 5 / 16,
-          d * 5 / 16,
+          l * 5 / 16,
           p * 5 / 16
         ), this.distributeError(
           i,
@@ -104,7 +104,7 @@ class x {
           h + 1,
           r + 1,
           S * 1 / 16,
-          d * 1 / 16,
+          l * 1 / 16,
           p * 1 / 16
         );
       }
@@ -124,10 +124,10 @@ class T {
       h[n] = i[n];
     for (let n = 0; n < o; n++)
       for (let c = 0; c < s; c++) {
-        const l = (n * s + c) * 4, g = (i[l] + i[l + 1] + i[l + 2]) / 3, u = Math.floor((255 - g) / 50), E = Math.floor(c / r) * r, f = Math.floor(n / r) * r, w = c - E, v = n - f, d = Math.sqrt(
+        const d = (n * s + c) * 4, g = (i[d] + i[d + 1] + i[d + 2]) / 3, u = Math.floor((255 - g) / 50), E = Math.floor(c / r) * r, f = Math.floor(n / r) * r, w = c - E, v = n - f, l = Math.sqrt(
           (w - r / 2) ** 2 + (v - r / 2) ** 2
         ) < u ? 0 : 255;
-        h[l] = h[l + 1] = h[l + 2] = d;
+        h[d] = h[d + 1] = h[d + 2] = l;
       }
     return new ImageData(h, s, o);
   }
@@ -409,7 +409,7 @@ class L {
     this.isX6h && (await this.waitForFlow(), await this.draw(new Uint8Array(o)), await this.interPacketDelay());
     for (let r = 0; r < i; r++) {
       const h = r * o, n = h + o, c = s.slice(h, n);
-      c.every((l) => l === 0) || (await this.waitForFlow(), await this.draw(c), await this.interPacketDelay());
+      await this.waitForFlow(), await this.draw(c), await this.interPacketDelay();
     }
   }
   // Private methods
@@ -506,8 +506,8 @@ class L {
     }
     const c = document.createElement("canvas");
     c.width = i.width, c.height = n;
-    const l = c.getContext("2d");
-    if (l.drawImage(i, 0, 0), e.rotate !== 0 || e.flipH || e.flipV) {
+    const d = c.getContext("2d");
+    if (d.drawImage(i, 0, 0), e.rotate !== 0 || e.flipH || e.flipV) {
       const f = document.createElement("canvas");
       f.width = c.width, f.height = c.height;
       const w = f.getContext("2d");
@@ -518,9 +518,9 @@ class L {
         c,
         -c.width / 2,
         -c.height / 2
-      ), w.restore(), c.width = f.width, c.height = f.height, l.drawImage(f, 0, 0);
+      ), w.restore(), c.width = f.width, c.height = f.height, d.drawImage(f, 0, 0);
     }
-    const g = l.getImageData(
+    const g = d.getImageData(
       0,
       0,
       c.width,
@@ -536,18 +536,18 @@ class L {
     const i = new Image();
     i.crossOrigin = "anonymous";
     const o = await new Promise(
-      (d, p) => {
-        i.onload = () => d(i), i.onerror = () => p(new Error(`Failed to load image: ${t}`)), i.src = t;
+      (l, p) => {
+        i.onload = () => l(i), i.onerror = () => p(new Error(`Failed to load image: ${t}`)), i.src = t;
       }
-    ), r = document.createElement("canvas"), h = r.getContext("2d"), n = 384, c = o.width / o.height, l = Math.floor(n / c);
-    if (r.width = n, r.height = l, h.fillStyle = "white", h.fillRect(0, 0, r.width, r.height), h.drawImage(o, 0, 0, n, l), e.rotate !== 0 || e.flipH || e.flipV) {
-      const d = document.createElement("canvas");
-      d.width = r.width, d.height = r.height;
-      const p = d.getContext("2d");
+    ), r = document.createElement("canvas"), h = r.getContext("2d"), n = 384, c = o.width / o.height, d = Math.floor(n / c);
+    if (r.width = n, r.height = d, h.fillStyle = "white", h.fillRect(0, 0, r.width, r.height), h.drawImage(o, 0, 0, n, d), e.rotate !== 0 || e.flipH || e.flipV) {
+      const l = document.createElement("canvas");
+      l.width = r.width, l.height = r.height;
+      const p = l.getContext("2d");
       p.save(), p.translate(
-        d.width / 2,
-        d.height / 2
-      ), e.rotate && e.rotate !== 0 && p.rotate(e.rotate * Math.PI / 180), e.flipH && p.scale(-1, 1), e.flipV && p.scale(1, -1), p.drawImage(r, -r.width / 2, -r.height / 2), p.restore(), r.width = d.width, r.height = d.height, h.drawImage(d, 0, 0);
+        l.width / 2,
+        l.height / 2
+      ), e.rotate && e.rotate !== 0 && p.rotate(e.rotate * Math.PI / 180), e.flipH && p.scale(-1, 1), e.flipV && p.scale(1, -1), p.drawImage(r, -r.width / 2, -r.height / 2), p.restore(), r.width = l.width, r.height = l.height, h.drawImage(l, 0, 0);
     }
     const g = h.getImageData(0, 0, r.width, r.height);
     let u = g;

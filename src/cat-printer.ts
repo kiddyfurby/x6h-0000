@@ -465,10 +465,9 @@ export class CatPrinter {
       const lineEnd = lineStart + pitch;
       const line = data.slice(lineStart, lineEnd);
 
-      // Skip empty lines (all zeros) — except on the X6 family we already
-      // emitted an explicit lead row, and skipping the rest is still fine.
-      if (line.every(byte => byte === 0)) continue;
-
+      // Send every scanline, including all-zero ones. Skipping blank rows
+      // would compress vertical whitespace — the printer advances the paper
+      // only when it receives a scanline command.
       await this.waitForFlow();
       await this.draw(line);
       await this.interPacketDelay();
